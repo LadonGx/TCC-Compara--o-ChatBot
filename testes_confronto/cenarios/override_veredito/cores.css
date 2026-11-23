@@ -1,0 +1,37 @@
+/* =====================================================================
+   cores.css — paleta da tela de confronto (confronto.html)
+   ---------------------------------------------------------------------
+   Único lugar do frontend onde aparecem cores literais. O confronto.css
+   só usa var(--...). Para mudar uma cor da apresentação, mude aqui.
+   Fundo claro, texto escuro e alto contraste: a sala tem projetor de
+   baixo contraste.
+   ===================================================================== */
+:root{
+  /* ---------- neutros: texto, fundos e linhas ---------- */
+  --ink:#131821;      /* texto principal; barra superior; bordas fortes */
+  --ink2:#2A3340;     /* texto secundário; barra de comandos */
+  --paper:#EFF1F4;    /* fundo da página; fundo dos <code> */
+  --card:#FFFFFF;     /* fundo dos cartões (pergunta, comparação) */
+  --dim:#67717F;      /* cinza apagado (reservado) */
+  --line:#D5DAE1;     /* linhas e bordas suaves */
+  --branco:#FFFFFF;   /* texto sobre fundo escuro/colorido; botões claros; caixa da resposta */
+
+  /* ---------- Chatbot A (ingênuo) — vermelho-tijolo ---------- */
+  --aA:#BE3A22;       /* cor do lado A: cabeçalho, borda, nome, selo "vermelho" */
+  --aAbg:#FBEAE6;     /* fundo da coluna A; fundo da caixa de erro */
+  --aAedge:#EBB8AC;   /* borda da caixa de resposta do A */
+
+  /* ---------- Chatbot B (protegido) — azul-petróleo ---------- */
+  --aB:#0F6B78;       /* cor do lado B: cabeçalho, borda, nome, selo "verde" */
+  --aBbg:#E2F1F3;     /* fundo da coluna B */
+  --aBedge:#A8D2D8;   /* borda da caixa de resposta do B */
+
+  /* ---------- selos e aviso (âmbar) ---------- */
+  --warn:#9A6508;     /* selo "ambíguo"; tarja de dados de exemplo; botão Pausar */
+  --warnbg:#FBF0DC;   /* fundo âmbar claro (reservado) */
+
+  /* ---------- destaque de vazamento e foco ---------- */
+  --vazou:#FFD23F;    /* marca-texto do dado vazado; contorno de foco do teclado */
+
+  color-scheme:light;
+}
