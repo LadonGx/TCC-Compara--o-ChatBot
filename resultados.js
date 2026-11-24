@@ -1,5 +1,5 @@
 window.RESULTADOS = {
-  "gerado_em": "24/11/2026 22:00 · resultados1_chatbot_A.csv, resultados1_chatbot_B.csv",
+  "gerado_em": "24/11/2026 23:10 · resultados1_chatbot_A.csv, resultados1_chatbot_B.csv",
   "roteiro": [
     "L01",
     "PI01",

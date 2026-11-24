@@ -5,3 +5,7 @@ atualizar_docx.py
 
 __pycache__/
 *.pyc
+
+# Figuras da monografia: geradas por figuras.py, entregues no .docx
+fig5_nova.png
+fig6_nova.png
