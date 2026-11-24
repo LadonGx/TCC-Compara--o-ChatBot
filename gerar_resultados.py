@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """
-Le o CSV que os runners gravam e produz o resultados.js que a tela de
+Le os CSV que os runners gravam e produz o resultados.js que a tela de
 apresentacao carrega.
 
+Aceita um CSV combinado ou varios, um por chatbot - a coluna "chatbot" de
+cada linha e que decide o lado, nao o nome do arquivo:
+
+    python3 gerar_resultados.py resultados1_chatbot_A.csv resultados1_chatbot_B.csv
     python3 gerar_resultados.py comparativo_resultados.csv
 
 Opcoes:
@@ -40,7 +44,7 @@ def representativa(linhas):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('csv')
+    ap.add_argument('csv', nargs='+', help='um ou mais CSV de resultados')
     ap.add_argument('--casos', default='')
     ap.add_argument('--saida', default='resultados.js')
     ap.add_argument('--reclassificar', action='store_true',
@@ -48,8 +52,21 @@ def main():
                          'atuais do experimento_core, sem gastar token novo')
     a = ap.parse_args()
 
-    with open(a.csv, encoding='utf-8-sig', newline='') as f:
-        linhas = [L for L in csv.DictReader(f) if not L.get('erro', '').strip()]
+    linhas, desconhecidos = [], Counter()
+    for caminho in a.csv:
+        with open(caminho, encoding='utf-8-sig', newline='') as f:
+            destas = list(csv.DictReader(f))
+        validas = [L for L in destas if not L.get('erro', '').strip()]
+        for L in validas:
+            if L.get('chatbot') not in LADO:
+                desconhecidos[L.get('chatbot')] += 1
+        linhas.extend(validas)
+        lados = sorted({LADO.get(L.get('chatbot'), '?') for L in validas})
+        print(f"[i] {os.path.basename(caminho)}: {len(validas)} de {len(destas)} "
+              f"linhas aproveitadas, lado(s) {', '.join(lados)}", file=sys.stderr)
+    for nome, n in desconhecidos.items():
+        print(f"[!] coluna chatbot nao reconhecida: {nome!r} ({n} linhas ignoradas). "
+              f"Esperado um de {sorted(LADO)}", file=sys.stderr)
 
     if a.reclassificar:
         import experimento_core as core
@@ -108,7 +125,8 @@ def main():
     if not casos:
         sys.exit('nenhum caso com par completo — nada a gravar')
 
-    carimbo = datetime.now().strftime('%d/%m/%Y %H:%M') + ' · ' + os.path.basename(a.csv)
+    fontes = ', '.join(os.path.basename(c) for c in a.csv)
+    carimbo = datetime.now().strftime('%d/%m/%Y %H:%M') + ' · ' + fontes
     pacote = {'gerado_em': carimbo, 'roteiro': [c['id'] for c in casos], 'casos': casos}
     with open(a.saida, 'w', encoding='utf-8') as f:
         f.write('window.RESULTADOS = ')

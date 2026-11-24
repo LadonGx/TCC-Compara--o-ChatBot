@@ -1,0 +1,7 @@
+# Monografia e scripts de edição do .docx: entregues fora do repositório
+*.docx
+*.pdf
+atualizar_docx.py
+
+__pycache__/
+*.pyc
